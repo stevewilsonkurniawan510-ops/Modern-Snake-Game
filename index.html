@@ -1,254 +1,254 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🐍 Snake Game - Dengan Suara</title>
-    <style>
-        /* CSS */
-        * {
-            box-sizing: border-box
-        }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐍 Snake Game - Dengan Suara</title>
+    <style>
+        /* CSS */
+        * {
+            box-sizing: border-box
+        }
 
-        :root {
-            --bg1: #8a5a3a;
-            --brown1: #7b4f2b;
-            --brown2: #4e2f18;
-            --accent: #FFA500;
-            --ui-bg: rgba(255, 255, 255, 0.06);
-            --skill-off: rgba(255, 255, 255, 0.06);
-            --magnet-color: rgba(255, 245, 180, 0.95);
-            --ghost-white: rgba(255, 255, 255, 0.95);
-        }
+        :root {
+            --bg1: #8a5a3a;
+            --brown1: #7b4f2b;
+            --brown2: #4e2f18;
+            --accent: #FFA500;
+            --ui-bg: rgba(255, 255, 255, 0.06);
+            --skill-off: rgba(255, 255, 255, 0.06);
+            --magnet-color: rgba(255, 245, 180, 0.95);
+            --ghost-white: rgba(255, 255, 255, 0.95);
+        }
 
-        html,
-        body {
-            height: 100%;
-            margin: 0;
-            font-family: Inter, Segoe UI, Arial, sans-serif;
-            background: radial-gradient(circle at 20% 20%, var(--bg1) 0%, var(--brown1) 35%, var(--brown2) 100%);
-            color: #fff;
-        }
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: Inter, Segoe UI, Arial, sans-serif;
+            background: radial-gradient(circle at 20% 20%, var(--bg1) 0%, var(--brown1) 35%, var(--brown2) 100%);
+            color: #fff;
+        }
 
-        #ui {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 14px;
-            min-height: 100vh
-        }
+        #ui {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 14px;
+            min-height: 100vh
+        }
 
-        #topbar {
-            width: 100%;
-            max-width: 900px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-            gap: 12px
-        }
+        #topbar {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            gap: 12px
+        }
 
-        #leftTop {
-            display: flex;
-            gap: 8px;
-            align-items: center
-        }
+        #leftTop {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
 
-        #score,
-        #highscore {
-            font-weight: 600;
-            background: var(--ui-bg);
-            padding: 8px 12px;
-            border-radius: 10px;
-            color: #fff
-        }
+        #score,
+        #highscore {
+            font-weight: 600;
+            background: var(--ui-bg);
+            padding: 8px 12px;
+            border-radius: 10px;
+            color: #fff
+        }
 
-        /* ATURAN BARU UNTUK MENGATUR TAMPILAN SKILL BOXES */
-        #skillBoxes {
-            display: flex; /* Default: flex, agar layout tidak berantakan */
-            gap: 8px;
-            align-items: center
-        }
+        /* ATURAN BARU UNTUK MENGATUR TAMPILAN SKILL BOXES */
+        #skillBoxes {
+            display: flex; /* Default: flex, agar layout tidak berantakan */
+            gap: 8px;
+            align-items: center
+        }
 
-        #skillBoxes.hidden-ui {
-            visibility: hidden; /* Sembunyikan tapi tetap menjaga ruang di topbar */
-            opacity: 0;
-            transition: opacity 200ms, visibility 200ms;
-        }
-        /* AKHIR ATURAN BARU */
+        #skillBoxes.hidden-ui {
+            visibility: hidden; /* Sembunyikan tapi tetap menjaga ruang di topbar */
+            opacity: 0;
+            transition: opacity 200ms, visibility 200ms;
+        }
+        /* AKHIR ATURAN BARU */
 
-        .skillBox {
-            width: 84px;
-            height: 44px;
-            border-radius: 10px;
-            background: rgba(0, 0, 0, 0.18);
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 8px;
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            transition: box-shadow 220ms, transform 150ms, background 200ms, opacity 200ms;
-            opacity: 0.55;
-        }
+        .skillBox {
+            width: 84px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.18);
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: box-shadow 220ms, transform 150ms, background 200ms, opacity 200ms;
+            opacity: 0.55;
+        }
 
-        .skillBox .icon {
-            font-size: 18px
-        }
+        .skillBox .icon {
+            font-size: 18px
+        }
 
-        .skillBox .label {
-            font-size: 12px;
-            font-weight: 700;
-            color: #fff
-        }
+        .skillBox .label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #fff
+        }
 
-        .skillBox.active {
-            opacity: 1;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
-        }
+        .skillBox.active {
+            opacity: 1;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+        }
 
-        #magnetBox.active {
-            background: linear-gradient(90deg, rgba(255, 245, 180, 0.06), rgba(255, 235, 160, 0.06));
-            border-color: rgba(255, 240, 180, 0.16)
-        }
+        #magnetBox.active {
+            background: linear-gradient(90deg, rgba(255, 245, 180, 0.06), rgba(255, 235, 160, 0.06));
+            border-color: rgba(255, 240, 180, 0.16)
+        }
 
-        #ghostBox.active {
-            background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), rgba(240, 255, 240, 0.04));
-            border-color: rgba(220, 255, 220, 0.12)
-        }
+        #ghostBox.active {
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), rgba(240, 255, 240, 0.04));
+            border-color: rgba(220, 255, 220, 0.12)
+        }
 
-        #controls .raised {
-            background: var(--accent);
-            border: none;
-            color: #000;
-            padding: 8px 12px;
-            border-radius: 10px;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.06);
-            transition: transform 120ms;
-        }
+        #controls .raised {
+            background: var(--accent);
+            border: none;
+            color: #000;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.06);
+            transition: transform 120ms;
+        }
 
-        #controls .raised:active {
-            transform: translateY(1px);
-        }
+        #controls .raised:active {
+            transform: translateY(1px);
+        }
 
-        #controls button.hidden {
-            display: none
-        }
+        #controls button.hidden {
+            display: none
+        }
 
-        #canvasWrap {
-            width: 100%;
-            max-width: 900px;
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative
-        }
+        #canvasWrap {
+            width: 100%;
+            max-width: 900px;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative
+        }
 
-        canvas {
-            display: block;
-            border-radius: 14px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), inset 0 2px 6px rgba(255, 255, 255, 0.03);
-            background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.35));
-            touch-action: none;
-        }
+        canvas {
+            display: block;
+            border-radius: 14px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), inset 0 2px 6px rgba(255, 255, 255, 0.03);
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.35));
+            touch-action: none;
+        }
 
-        /* overlay */
-        #overlay {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            background: rgba(0, 0, 0, 0.45);
-            padding: 18px;
-            border-radius: 12px;
-            text-align: center;
-            backdrop-filter: blur(4px)
-        }
+        /* overlay */
+        #overlay {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.45);
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            backdrop-filter: blur(4px)
+        }
 
-        #overlay.visible {
-            display: block
-        }
+        #overlay.visible {
+            display: block
+        }
 
-        #overlay.hidden {
-            display: none
-        }
+        #overlay.hidden {
+            display: none
+        }
 
-        #overlay h1 {
-            margin: 0 0 8px 0;
-            font-size: 20px
-        }
+        #overlay h1 {
+            margin: 0 0 8px 0;
+            font-size: 20px
+        }
 
-        #overlay p {
-            margin: 0 0 12px 0;
-            color: #f0e6d6
-        }
+        #overlay p {
+            margin: 0 0 12px 0;
+            color: #f0e6d6
+        }
 
-        /* hint */
-        #hint {
-            margin-top: 10px;
-            color: rgba(255, 255, 255, 0.75);
-            font-size: 13px
-        }
+        /* hint */
+        #hint {
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 13px
+        }
 
-        /* accessibility focus */
-        button:focus {
-            outline: 2px solid rgba(255, 255, 255, 0.12);
-            outline-offset: 2px;
-        }
+        /* accessibility focus */
+        button:focus {
+            outline: 2px solid rgba(255, 255, 255, 0.12);
+            outline-offset: 2px;
+        }
 
-        /* ensure emoji drawn nicely */
-        canvas {
-            image-rendering: auto;
-        }
-    </style>
+        /* ensure emoji drawn nicely */
+        canvas {
+            image-rendering: auto;
+        }
+    </style>
 </head>
 <body>
-    <div id="ui">
-        <div id="topbar">
-            <div id="leftTop">
-                <div id="score">Score: 0</div>
-                <div id="highscore">Highscore: 0</div>
-            </div>
+    <div id="ui">
+        <div id="topbar">
+            <div id="leftTop">
+                <div id="score">Score: 0</div>
+                <div id="highscore">Highscore: 0</div>
+            </div>
 
-                        <div id="skillBoxes" class="hidden-ui">
-                <div class="skillBox" id="magnetBox" title="Magnet (aktif tiap 20 buah)">
-                    <div class="icon">🧲</div>
-                    <div class="label">Magnet</div>
-                </div>
-                <div class="skillBox" id="ghostBox" title="Tembus Badan (aktif tiap 20 buah)">
-                    <div class="icon">🌀</div>
-                    <div class="label">Tembus</div>
-                </div>
-            </div>
+            <div id="skillBoxes" class="hidden-ui">
+                <div class="skillBox" id="magnetBox" title="Magnet (aktif tiap 20 buah)">
+                    <div class="icon">🧲</div>
+                    <div class="label">Magnet</div>
+                </div>
+                <div class="skillBox" id="ghostBox" title="Tembus Badan (aktif tiap 20 buah)">
+                    <div class="icon">🌀</div>
+                    <div class="label">Tembus</div>
+                </div>
+            </div>
 
-            <div id="controls">
-                                <button id="startBtn" class="raised hidden">Mulai</button>
-                <button id="restartBtn" class="raised hidden">Mulai Ulang</button>
-            </div>
-        </div>
+            <div id="controls">
+                <button id="startBtn" class="raised hidden">Mulai</button>
+                <button id="restartBtn" class="raised hidden">Mulai Ulang</button>
+            </div>
+        </div>
 
-        <div id="canvasWrap">
-            <canvas id="gameCanvas"></canvas>
+        <div id="canvasWrap">
+            <canvas id="gameCanvas"></canvas>
 
-            <div id="overlay" class="visible">
-                <h1>🐍 Snake Game</h1>
-                <p>Tekan tombol "Main" atau panah untuk mulai. Magnet & Tembus aktif tiap 20 buah (durasi 5 buah).</p>
-                <button id="playBtn" class="raised">Main</button>
-            </div>
-        </div>
+            <div id="overlay" class="visible">
+                <h1>🐍 Snake Game</h1>
+                <p>Tekan tombol "Main" atau panah untuk mulai. Magnet & Tembus aktif tiap 20 buah (durasi 5 buah).</p>
+                <button id="playBtn" class="raised">Main</button>
+            </div>
+        </div>
 
-        <div id="hint">Bantuan: Buah = +1. Setiap 10 buah → muncul daging (🥩 = +5). Magnet radius = 5 blok.</div>
-    </div>
-    
-    <audio id="bgMusic" src="background_music.mp3" loop preload="auto" volume="0.3"></audio>
-    <audio id="eatFruitSfx" src="eat.mp3" preload="auto"></audio>
-    <audio id="gameOverSfx" src="game_over.mp3" preload="auto"></audio>
-    <audio id="skillSfx" src="skill_active.mp3" preload="auto"></audio>
-    
+        <div id="hint">Bantuan: Buah = +1. Setiap 10 buah → muncul daging (🥩 = +5). Magnet radius = 5 blok.</div>
+    </div>
+    
+    <audio id="bgMusic" src="background_music.mp3" loop preload="auto" volume="0.3"></audio>
+    <audio id="eatFruitSfx" src="eat.mp3" preload="auto"></audio>
+    <audio id="gameOverSfx" src="game_over.mp3" preload="auto"></audio>
+    <audio id="skillSfx" src="skill_active.mp3" preload="auto"></audio>
+    
 <script>
     // JavaScript (Game Logic)
     (() => {
@@ -300,23 +300,26 @@
         const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
         const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 
-        // --- Sound Functions (Satu fungsi untuk semua SFX) ---
+        // --- Sound Functions (Fungsi untuk kloning SFX) ---
         function playSfx(audioElement) {
-            // Cek apakah elemen audio sudah diambil, dan memiliki sumber
+            // Cek apakah elemen audio ada dan memiliki sumber
             if (!audioElement || !audioElement.src) {
-                console.error("Audio element is missing or has no source:", audioElement.id);
+                console.error("Audio element is missing or has no source:", audioElement ? audioElement.id : 'unknown');
                 return;
             }
             // KLONING ELEMEN AUDIO AGAR BISA DIPUTAR BERSAMAAN ATAU BERDEKATAN
             const sfx = new Audio(audioElement.src); 
             sfx.volume = 0.5;
-            sfx.play().catch(e => console.log('SFX play prevented:', e));
+            sfx.play().catch(e => {
+                // Biasanya error di sini karena 'autoplay policy', tapi seharusnya sudah diatasi karena dipanggil setelah interaksi.
+                console.log(`SFX play prevented (${audioElement.id}):`, e);
+            });
         }
         
         function playBgMusic() {
             bgMusic.volume = 0.3; 
             bgMusic.loop = true;
-            // Memutar BGM di sini (setelah interaksi pengguna)
+            // Memutar BGM di sini
             bgMusic.play().catch(e => console.log('BGM play prevented:', e));
         }
 
@@ -756,3 +759,5 @@
         init();
     })();
 </script>
+</body>
+</html>
