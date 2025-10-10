@@ -65,13 +65,15 @@
 
         /* ATURAN BARU UNTUK MENGATUR TAMPILAN SKILL BOXES */
         #skillBoxes {
-            display: flex; /* Default: flex, agar layout tidak berantakan */
+            display: flex; /* <-- PENTING: Memastikan flex item */
             gap: 8px;
-            align-items: center
+            align-items: center;
+            margin-left: auto; /* <-- NEW: Untuk centering di topbar */
+            margin-right: auto; /* <-- NEW: Untuk centering di topbar */
         }
 
         #skillBoxes.hidden-ui {
-            visibility: hidden; /* Sembunyikan tapi tetap menjaga ruang di topbar */
+            visibility: hidden; 
             opacity: 0;
             transition: opacity 200ms, visibility 200ms;
         }
@@ -300,7 +302,7 @@
         const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
         const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 
-        // --- Sound Functions (Fungsi untuk kloning SFX) ---
+        // --- Sound Functions (Satu fungsi untuk semua SFX) ---
         function playSfx(audioElement) {
             // Cek apakah elemen audio ada dan memiliki sumber
             if (!audioElement || !audioElement.src) {
@@ -310,16 +312,13 @@
             // KLONING ELEMEN AUDIO AGAR BISA DIPUTAR BERSAMAAN ATAU BERDEKATAN
             const sfx = new Audio(audioElement.src); 
             sfx.volume = 0.5;
-            sfx.play().catch(e => {
-                // Biasanya error di sini karena 'autoplay policy', tapi seharusnya sudah diatasi karena dipanggil setelah interaksi.
-                console.log(`SFX play prevented (${audioElement.id}):`, e);
-            });
+            sfx.play().catch(e => console.log('SFX play prevented:', e));
         }
         
         function playBgMusic() {
             bgMusic.volume = 0.3; 
             bgMusic.loop = true;
-            // Memutar BGM di sini
+            // Memutar BGM di sini (setelah interaksi pengguna)
             bgMusic.play().catch(e => console.log('BGM play prevented:', e));
         }
 
